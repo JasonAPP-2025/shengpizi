@@ -105,13 +105,17 @@ check("无声调关键字也能高亮带声调拼音", () => {
   assert.equal(Core.highlight("huǒ yán yàn yì", ["huo"]), "<mark>huǒ</mark> yán yàn yì");
 });
 
-check("PWA 版本 v4 与更新横幅", () => {
+check("PWA 版本 v5、版本号显示与更新横幅", () => {
   const sw = fs.readFileSync(new URL("../sw.js", import.meta.url), "utf8");
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const app = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
-  assert.ok(sw.includes("spz-cache-v4"));
+  assert.ok(sw.includes("spz-cache-v5"));
   assert.ok(sw.includes("SKIP_WAITING") && !sw.includes("return self.skipWaiting();"));
-  assert.ok(html.includes('id="updateBanner"') && html.includes("app.js?v=4"));
+  assert.ok(html.includes('id="updateBanner"') && html.includes("app.js?v=5"));
+  assert.ok(html.includes('id="appVersion"') && html.includes("v5.2026.12.25"));
+  assert.ok(!html.includes("数据来源"));
+  assert.ok(html.includes("支持离线使用"));
+  assert.ok(app.includes('VERSION = "5.2026.12.25"') && app.includes('"appVersion"'));
   assert.ok(app.includes("visibilitychange") && !app.includes("setInterval") && app.includes("SKIP_WAITING"));
 });
 

@@ -2,6 +2,7 @@
 (function () {
   "use strict";
 
+  var VERSION = "5.2026.12.25";
   var Core = window.SPZCore;
   var DATA = window.SPZ_DATA || [];
   var INDEXED = Core.buildIndex(DATA);
@@ -237,6 +238,9 @@
     };
   }
   window.__spzUpdater = initUpdate();
+
+  var verEl = $("appVersion");
+  if (verEl) verEl.textContent = "v" + VERSION;
 
   render();
 })();

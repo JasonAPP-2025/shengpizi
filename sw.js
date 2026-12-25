@@ -1,14 +1,14 @@
 /* 生僻字速查表 · Service Worker（离线缓存） */
 "use strict";
 
-var CACHE_VERSION = "spz-cache-v4";
+var CACHE_VERSION = "spz-cache-v5";
 var APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=4",
-  "./core.js?v=4",
-  "./app.js?v=4",
-  "./data.js?v=4",
+  "./styles.css?v=5",
+  "./core.js?v=5",
+  "./app.js?v=5",
+  "./data.js?v=5",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",
